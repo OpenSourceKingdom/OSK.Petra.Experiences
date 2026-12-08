@@ -48,6 +48,7 @@ public class CounterObjective(CounterParameters parameters) : EventObjectiveBase
         => comparison switch
         {
             CountComparison.Equal => value == target,
+            CountComparison.NotEqual => value != target,
             CountComparison.GreaterThan => value > target,
             CountComparison.GreaterThanOrEqual => value >= target,
             CountComparison.LessThan => value < target,

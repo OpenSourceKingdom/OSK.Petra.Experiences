@@ -67,6 +67,36 @@ public class CounterParametersTests
         Assert.True(test);
     }
 
+    [Fact]
+    public void Goal_ExplicitComparison_KeepsExplicitComparison()
+    {
+        // Arrange
+
+        // Act
+        var parameters = CounterParameters.Goal("Reach 10", thresholdValue: 10, c =>
+        {
+            c.WithComparison(CountComparison.Equal);
+        });
+
+        // Assert
+        Assert.Equal(CountComparison.Equal, parameters.Comparison);
+    }
+
+    [Fact]
+    public void Limit_ExplicitComparison_KeepsExplicitComparison()
+    {
+        // Arrange
+
+        // Act
+        var parameters = CounterParameters.Limit("Keep below 5", thresholdValue: 5, c =>
+        {
+            c.WithComparison(CountComparison.GreaterThan);
+        });
+
+        // Assert
+        Assert.Equal(CountComparison.GreaterThan, parameters.Comparison);
+    }
+
     #endregion
 
     #region Freeze

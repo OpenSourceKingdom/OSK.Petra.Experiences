@@ -271,7 +271,7 @@ public class CounterParameters: ObjectiveParameters<CounterParameters, CounterDa
     {
         ValidateFrozen();
         Comparison = comparison;
-        _isDefaultComparison = true;
+        _isDefaultComparison = false;
 
         return this;
     }
